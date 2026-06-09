@@ -102,10 +102,10 @@ const router = express.Router();
 
 router.post("/", async (req, res) => {
   try {
-    const { name, email, phone, travelMonth } = req.body;
+    const { name, email, phone, travelMonth, source  } = req.body;
 
     // Save to DB
-    await Contact.create({ name, email, phone, travelMonth });
+    await Contact.create({ name, email, phone, travelMonth,source });
 
     // Nodemailer transporter
     const transporter = nodemailer.createTransport({
@@ -130,9 +130,16 @@ router.post("/", async (req, res) => {
             <h2 style="margin-bottom:20px; color:#222;">
               New Tour & Travel Enquiry
             </h2>
-
+            <tr>
+      
+              
+          
             <table style="width:100%; border-collapse:collapse;">
+              <td style="padding:10px; font-weight:bold;">Website:</td>
+          <td style="padding:10px;">${source || "Gujrat"}</td>
 
+            
+      </tr>
               <tr>
                 <td style="padding:10px; font-weight:bold;">Name:</td>
                 <td style="padding:10px;">${name}</td>
